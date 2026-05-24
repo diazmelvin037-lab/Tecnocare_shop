@@ -1,0 +1,260 @@
+export default function App() {
+  const whatsappNumber = "584242744897";
+
+  // Ahora la función acepta el nombre del producto de forma dinámica
+  const sendWhatsApp = (productName = "") => {
+    let productosTexto = "• Audífonos Bluetooth\n• Smartwatch Ultra"; // Texto por defecto para el botón principal
+    
+    if (productName) {
+      productosTexto = `• ${productName}`;
+    }
+
+    const message = `
+🛒 NUEVO PEDIDO - TECNO CARE SHOP
+
+Hola, quiero realizar un pedido.
+
+📦 Productos:
+${productosTexto}
+
+💳 Método de pago:
+Pago Móvil Bs
+
+🚚 Delivery:
+Sí
+
+📍 Dirección:
+Caracas
+
+✨ Tecnología y estilo en un solo lugar
+`;
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <div
+      style={{
+        background: "linear-gradient(to bottom, #08142c, #0b1f45, #000)",
+        minHeight: "100vh",
+        width: "100%",
+        color: "white",
+        fontFamily: "Arial, sans-serif",
+        padding: "0",
+        margin: "0",
+        boxSizing: "border-box",
+      }}
+    >
+      {/* HEADER */}
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "20px",
+          borderBottom: "1px solid #ffffff20",
+        }}
+      >
+        <div>
+          <h1 style={{ color: "#ff4fd8", margin: 0, fontSize: "24px" }}>
+            TECNO CARE SHOP
+          </h1>
+          <p style={{ color: "#ccc", margin: "5px 0 0 0" }}>
+            Tecnología y estilo en un solo lugar
+          </p>
+        </div>
+
+        <div style={{ display: "flex", gap: "15px" }}>
+          <a
+            href="https://www.instagram.com/tecno_care_shop"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "white", textDecoration: "none" }}
+          >
+            Instagram
+          </a>
+          <a
+            href="https://t.me/Melvin_1306"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "white", textDecoration: "none" }}
+          >
+            Telegram
+          </a>
+          <a
+            href="https://www.tiktok.com/@servicios_digitalesz01"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "white", textDecoration: "none" }}
+          >
+            TikTok
+          </a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section
+        style={{
+          padding: "60px 20px",
+          textAlign: "center",
+        }}
+      >
+        <h2
+          style={{
+            fontSize: "50px",
+            maxWidth: "800px",
+            margin: "0 auto",
+          }}
+        >
+          Belleza, Tecnología y Estilo Premium
+        </h2>
+        <p
+          style={{
+            maxWidth: "700px",
+            margin: "20px auto",
+            color: "#ddd",
+            fontSize: "20px",
+          }}
+        >
+          Descubre productos modernos, accesorios, cosméticos, gadgets y mucho más.
+        </p>
+        <button
+          onClick={() => sendWhatsApp()} // Envía la lista por defecto
+          style={{
+            background: "#ff4fd8",
+            color: "white",
+            border: "none",
+            padding: "15px 30px",
+            borderRadius: "15px",
+            fontSize: "18px",
+            cursor: "pointer",
+            fontWeight: "bold",
+          }}
+        >
+          Comprar Ahora
+        </button>
+      </section>
+
+      {/* PRODUCTOS */}
+      <section
+        style={{
+          padding: "40px 20px",
+          maxWidth: "1200px",
+          margin: "0 auto",
+        }}
+      >
+        <h3
+          style={{
+            textAlign: "center",
+            color: "#ff4fd8",
+            fontSize: "35px",
+          }}
+        >
+          🔥 Productos Destacados
+        </h3>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+            gap: "20px",
+            marginTop: "40px",
+          }}
+        >
+          {[
+            "Audífonos Bluetooth",
+            "Smartwatch Ultra",
+            "Kit Cosmético Premium",
+          ].map((product, index) => (
+            <div
+              key={index}
+              style={{
+                background: "#ffffff10",
+                padding: "20px",
+                borderRadius: "20px",
+                border: "1px solid #ffffff20",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    height: "200px",
+                    background: "#222",
+                    borderRadius: "15px",
+                  }}
+                />
+                <h4 style={{ margin: "15px 0 5px 0", fontSize: "18px" }}>{product}</h4>
+                <p style={{ color: "#aaa", margin: "0 0 10px 0" }}>Disponible</p>
+                <p
+                  style={{
+                    color: "#4db8ff",
+                    fontSize: "24px",
+                    fontWeight: "bold",
+                    margin: "10px 0",
+                  }}
+                >
+                  $25
+                </p>
+              </div>
+
+              <button
+                onClick={() => sendWhatsApp(product)} // Envía el producto específico
+                style={{
+                  width: "100%",
+                  background: "#0066ff",
+                  color: "white",
+                  border: "none",
+                  padding: "12px",
+                  borderRadius: "12px",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                  marginTop: "10px",
+                }}
+              >
+                Agregar al carrito
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer
+        style={{
+          textAlign: "center",
+          padding: "50px 20px",
+          borderTop: "1px solid #ffffff20",
+          marginTop: "50px",
+        }}
+      >
+        <h2 style={{ color: "#ff4fd8", margin: "0 0 10px 0" }}>
+          TECNO CARE SHOP
+        </h2>
+        <p style={{ color: "#ccc", margin: "0" }}>
+          Tecnología y estilo en un solo lugar
+        </p>
+        <a
+          href={`https://wa.me/${whatsappNumber}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-block",
+            marginTop: "20px",
+            background: "#00cc66",
+            color: "white", // Cambiado a blanco para mejor contraste
+            padding: "15px 25px",
+            borderRadius: "15px",
+            textDecoration: "none",
+            fontWeight: "bold",
+          }}
+        >
+          Contactar por WhatsApp
+        </a>
+      </footer>
+    </div>
+  );
+}
